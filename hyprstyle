@@ -20,12 +20,7 @@ fi
   source ~/.local/venvs/pywal/bin/activate
   gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
   gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALLPAPER"
-
-  if [[ "$(tty)" == /dev/tty* ]]; then
-    TERM=dumb wal -i "$WALLPAPER"
-  else
-    wal -i "$WALLPAPER"
-  fi
+  wal -i "$WALLPAPER" -nt
 } 2>/dev/null
 
 if pgrep -f "Hyprland" >/dev/null; then

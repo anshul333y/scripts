@@ -106,7 +106,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 # installing pacman packages | installing flatpak packages | enabling systemd services
 pacman -S --noconfirm reflector cronie dash zsh starship stow man-db rsync ffmpeg imagemagick 7zip unzip wget curl \
-  noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra ttf-liberation ttf-dejavu ttf-roboto \
+  noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra ttf-liberation ttf-dejavu ttf-roboto ttf-inconsolata \
   hyprland awww hypridle hyprlock hyprshot hyprshutdown hyprpolkitagent hyprland-qt-support qt5-wayland qt6-wayland \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs uwsm brightnessctl acpi pacman-contrib \
   nwg-look pavucontrol rofi-wayland waybar dunst gnome-keyring xorg-xrdb zathura zathura-pdf-mupdf obs-studio \
@@ -151,6 +151,19 @@ echo 'ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{onl
 echo 'ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", ENV{DISPLAY}=":0", ENV{XAUTHORITY}="/home/anshul333y/.Xauthority" RUN+="/usr/bin/su anshul333y -c '\''/home/anshul333y/.local/bin/notify/notify-battery-charging charging'\''"' >>/etc/udev/rules.d/power.rules
 echo 'ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ENV{POWER_SUPPLY_ONLINE}=="0", RUN+="/usr/bin/systemd-run --no-block --collect /usr/bin/powerprofilesctl set balanced"' >>/etc/udev/rules.d/power-profile.rules
 echo 'ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ENV{POWER_SUPPLY_ONLINE}=="1", RUN+="/usr/bin/systemd-run --no-block --collect /usr/bin/powerprofilesctl set performance"' >>/etc/udev/rules.d/power-profile.rules
+
+# enable intel turbo
+echo "[Unit]" >/etc/systemd/system/enable-turbo.service
+echo "Description=Enable Intel Turbo Boost" >>/etc/systemd/system/enable-turbo.service
+echo "After=multi-user.target" >>/etc/systemd/system/enable-turbo.service
+echo "" >>/etc/systemd/system/enable-turbo.service
+echo "[Service]" >>/etc/systemd/system/enable-turbo.service
+echo "Type=oneshot" >>/etc/systemd/system/enable-turbo.service
+echo "ExecStart=/bin/sh -c 'echo 0 > /sys/devices/system/cpu/intel_pstate/no_turbo'" >>/etc/systemd/system/enable-turbo.service
+echo "" >>/etc/systemd/system/enable-turbo.service
+echo "[Install]" >>/etc/systemd/system/enable-turbo.service
+echo "WantedBy=multi-user.target" >>/etc/systemd/system/enable-turbo.service
+systemctl enable enable-turbo.service
 
 # run third stage of installer as user
 arch3_path=/home/$username/arch3.sh
