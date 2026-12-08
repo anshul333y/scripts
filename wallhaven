@@ -2,7 +2,7 @@
 
 # anshul333y's wallhaven script
 
-ENV_FILE="$XDG_DATA_HOME/envs/wallhaven"
+ENV_FILE="$HOME/.local/envs/wallhaven"
 source "$ENV_FILE"
 API_KEY="$WALLHAVEN_API_KEY"
 

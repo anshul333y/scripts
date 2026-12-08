@@ -11,11 +11,17 @@ sudo apt install -y cronie curl zsh git stow p7zip-full unzip \
   ufw nginx
 sudo systemctl enable cronie.service
 
-# installing neovim | installing docker | installing k8s
+# installing yazi | neovim | bun | docker | k8s
+curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
+echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main' | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null
+sudo apt update && sudo apt install yazi
+
 curl -Lo ~/dl/nvim-linux-arm64.tar.gz "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-arm64.tar.gz"
 sudo tar -C /opt -xzf ~/dl/nvim-linux-arm64.tar.gz
 sudo ln -svf /opt/nvim-linux-arm64/bin/nvim /usr/local/bin/nvim
 rm ~/dl/nvim-linux-arm64.tar.gz
+
+curl -fsSL https://bun.com/install | bash
 
 sudo apt update
 sudo apt install ca-certificates curl
