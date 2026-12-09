@@ -68,7 +68,7 @@ update
 
 ### `hyprstyle` — Wallpaper & Theme Switcher
 
-Cycles through wallpapers in `~/pics/wall/`, applies pywal color generation (from a dedicated `~/.local/venvs/pywal` virtualenv), updates the GNOME color scheme, restarts `foot --server` and Waybar, and sets the wallpaper via `swww` (invoked through a custom `hyprctl dispatch` command, which requires a Hyprland build/patch that supports it).
+Cycles through wallpapers in `~/pics/wall/`, applies pywal color generation (from a dedicated `~/.local/share/venvs/pywal` virtualenv), updates the GNOME color scheme, restarts `foot --server` and Waybar, and sets the wallpaper via `swww` (invoked through a custom `hyprctl dispatch` command, which requires a Hyprland build/patch that supports it).
 
 Optionally accepts a specific wallpaper path as an argument.
 
@@ -77,7 +77,7 @@ hyprstyle               # cycle to next wallpaper
 hyprstyle ~/pics/wall/foo.jpg   # set specific wallpaper
 ```
 
-**Dependencies:** `pywal` (in `~/.local/venvs/pywal`), `swww`, `waybar`, `foot`, `hyprctl` (custom dispatch support), `gsettings`
+**Dependencies:** `pywal` (in `~/.local/share/venvs/pywal`), `swww`, `waybar`, `foot`, `hyprctl` (custom dispatch support), `gsettings`
 
 ---
 
