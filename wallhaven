@@ -2,11 +2,8 @@
 
 # anshul333y's wallhaven script
 
-ENV_FILE="$HOME/.local/envs/wallhaven"
-source "$ENV_FILE"
-API_KEY="$WALLHAVEN_API_KEY"
-
 USERNAME="anshul333y"
+source "$HOME/.local/envs/wallhaven"
 
 SAVE_DIR="$HOME/pics/save"
 WALLPAPER_DIR="$HOME/pics/wall"
@@ -57,7 +54,7 @@ case "$source_choice" in
 
   while [ "$PAGE" -le "$MAX_PAGES" ]; do
     RESPONSE=$(curl -sG "https://wallhaven.cc/api/v1/search" \
-      --data-urlencode "apikey=$API_KEY" \
+      --data-urlencode "apikey=$WALLHAVEN_API_KEY" \
       --data-urlencode "q=$QUERY" \
       --data-urlencode "categories=$CATEGORIES" \
       --data-urlencode "purity=$PURITY" \
@@ -83,7 +80,7 @@ case "$source_choice" in
 
   COLLECTIONS=$(curl -sG \
     "https://wallhaven.cc/api/v1/collections/$USERNAME" \
-    --data-urlencode "apikey=$API_KEY")
+    --data-urlencode "apikey=$WALLHAVEN_API_KEY")
 
   mapfile -t COLLECTION_NAMES < <(
     echo "$COLLECTIONS" | jq -r '.data[].label'
@@ -121,7 +118,7 @@ case "$source_choice" in
   while true; do
     RESPONSE=$(curl -sG \
       "https://wallhaven.cc/api/v1/collections/$USERNAME/$ID" \
-      --data-urlencode "apikey=$API_KEY" \
+      --data-urlencode "apikey=$WALLHAVEN_API_KEY" \
       --data-urlencode "page=$PAGE")
 
     mapfile -t NEW_URLS < <(

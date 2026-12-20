@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+source "$HOME/.local/envs/aiven"
+
+pgcli "$DATABASE_URL" -c "SELECT 1;"

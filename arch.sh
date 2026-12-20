@@ -111,7 +111,7 @@ pacman -S --noconfirm reflector cronie dash zsh starship stow man-db rsync ffmpe
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs uwsm brightnessctl acpi pacman-contrib \
   nwg-look pavucontrol rofi-wayland waybar dunst gnome-keyring xorg-xrdb zathura zathura-pdf-mupdf obs-studio \
   firefox speech-dispatcher flatpak fastfetch htop btop yazi poppler resvg mpv yt-dlp python-mutagen mpd timidity++ nsxiv \
-  foot kitty wl-clipboard zoxide eza bat tmux vim neovim luarocks lazygit fzf ripgrep ast-grep fd mpc ncmpcpp rmpc cava \
+  foot kitty wl-clipboard zoxide atuin eza bat tmux vim neovim luarocks lazygit fzf ripgrep ast-grep fd mpc ncmpcpp rmpc cava \
   openssh git github-cli base-devel rust bun nodejs npm yarn pnpm pgcli docker docker-compose docker-buildx kind kubectl helm
 flatpak install -y flathub com.github.wwmm.easyeffects
 systemctl enable thermald power-profiles-daemon \

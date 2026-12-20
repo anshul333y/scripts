@@ -17,7 +17,7 @@ else
 fi
 
 {
-  source ~/.local/venvs/pywal/bin/activate
+  source ~/.local/share/venvs/pywal/bin/activate
   gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
   gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALLPAPER"
   wal -i "$WALLPAPER" -nt
